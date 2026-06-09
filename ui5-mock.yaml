@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "4.0"
+metadata:
+  name: vendorpricerevision2.0
+type: application
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertErrors: false # If set to true, certificate errors will be ignored. E.g. self-signed certificates will be accepted
+        ui5:
+          path:
+            - /resources
+            - /test-resources
+          url: https://ui5.sap.com
+        backend:
+          - url: https://my409001.s4hana.cloud.sap/
+            authenticationType: BasicAuthentication
+            destination: customizing_tenant
+            path: /sap
+          - url: https://my409001.s4hana.cloud.sap/
+            authenticationType: BasicAuthentication
+            destination: customizing_tenant
+            path: /sap/opu/odata/sap/YY1_YY1_IN_NEWVPR4API_CDS/
+          - url: https://my409001.s4hana.cloud.sap/
+            authenticationType: BasicAuthentication
+            destination: customizing_tenant
+            path: /sap/opu/odata/sap/YY1_NEWVPRCBO_CDS/
+          - url: https://my409001.s4hana.cloud.sap/
+            authenticationType: BasicAuthentication
+            destination: customizing_tenant
+            path: /sap/opu/odata/sap/API_PURGPRCGCONDITIONRECORD_SRV/
+          - url: https://my409001.s4hana.cloud.sap/
+            authenticationType: BasicAuthentication
+            destination: customizing_tenant
+            path: /sap/opu/odata/sap/API_SUPPLIERINVOICE_PROCESS_SRV/
+          - url: https://my409001.s4hana.cloud.sap/
+            authenticationType: BasicAuthentication
+            destination: customizing_tenant
+            path: /sap/opu/odata/sap/YY1_IN_NEWVPRPARKDATAAPI_CDS/
+          - url: https://my409001.s4hana.cloud.sap/
+            authenticationType: BasicAuthentication
+            destination: customizing_tenant
+            path: /sap/opu/odata/sap/YY1_TAXCODEVPR_CDS/
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300
+    - name: fiori-tools-preview
+      afterMiddleware: fiori-tools-appreload
+      configuration:
+        flp:
+          theme: sap_horizon
+    - name: sap-fe-mockserver
+      beforeMiddleware: csp
+      configuration:
+        mountPath: /
+        services:
+          - urlPath: /sap/opu/odata/sap/YY1_NEWEXTVPRAPI_CDS
+            metadataPath: ./webapp/localService/mainService/metadata.xml
+            mockdataPath: ./webapp/localService/mainService/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/YY1_YY1_IN_NEWVPR4API_CDS
+            metadataPath: ./webapp/localService/YY1_YY1_IN_NEWVPR4API_CDS/metadata.xml
+            mockdataPath: ./webapp/localService/YY1_YY1_IN_NEWVPR4API_CDS/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/YY1_NEWVPRCBO_CDS
+            metadataPath: ./webapp/localService/YY1_NEWVPRCBO_CDS/metadata.xml
+            mockdataPath: ./webapp/localService/YY1_NEWVPRCBO_CDS/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/API_PURGPRCGCONDITIONRECORD_SRV
+            metadataPath: ./webapp/localService/API_PURGPRCGCONDITIONRECORD_SRV/metadata.xml
+            mockdataPath: ./webapp/localService/API_PURGPRCGCONDITIONRECORD_SRV/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/API_SUPPLIERINVOICE_PROCESS_SRV
+            metadataPath: ./webapp/localService/API_SUPPLIERINVOICE_PROCESS_SRV/metadata.xml
+            mockdataPath: ./webapp/localService/API_SUPPLIERINVOICE_PROCESS_SRV/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/YY1_IN_NEWVPRPARKDATAAPI_CDS
+            metadataPath: ./webapp/localService/YY1_IN_NEWVPRPARKDATAAPI_CDS/metadata.xml
+            mockdataPath: ./webapp/localService/YY1_IN_NEWVPRPARKDATAAPI_CDS/data
+            generateMockData: true
+          - urlPath: /sap/opu/odata/sap/YY1_TAXCODEVPR_CDS
+            metadataPath: ./webapp/localService/YY1_TAXCODEVPR_CDS/metadata.xml
+            mockdataPath: ./webapp/localService/YY1_TAXCODEVPR_CDS/data
+            generateMockData: true
+        annotations:
+          - localPath: ./webapp/localService/mainService/YY1_NEWEXTVPRAPI_CDS_VAN.xml
+            urlPath: /sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='YY1_NEWEXTVPRAPI_CDS_VAN',Version='0001')/$value/
+          - localPath: ./webapp/localService/YY1_YY1_IN_NEWVPR4API_CDS/YY1_YY1_IN_NEWVPR4API_CDS_VAN.xml
+            urlPath: /sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='YY1_YY1_IN_NEWVPR4API_CDS_VAN',Version='0001')/$value/
+          - localPath: ./webapp/localService/YY1_NEWVPRCBO_CDS/YY1_NEWVPRCBO_CDS_VAN.xml
+            urlPath: /sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='YY1_NEWVPRCBO_CDS_VAN',Version='0001')/$value/
+          - localPath: ./webapp/localService/API_PURGPRCGCONDITIONRECORD_SRV/API_PURGPRICINGCONDI_ANNO_MDL_03.xml
+            urlPath: /sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='API_PURGPRICINGCONDI_ANNO_MDL_03',Version='0001')/$value/
+          - localPath: ./webapp/localService/API_SUPPLIERINVOICE_PROCESS_SRV/API_SUPPLIERINVOICE_PRO_ANNO_MDL.xml
+            urlPath: /sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='API_SUPPLIERINVOICE_PRO_ANNO_MDL',Version='0001')/$value/
+          - localPath: ./webapp/localService/YY1_IN_NEWVPRPARKDATAAPI_CDS/YY1_IN_NEWVPRPARKDATAAPI_CDS_VAN.xml
+            urlPath: /sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='YY1_IN_NEWVPRPARKDATAAPI_CDS_VAN',Version='0001')/$value/
+          - localPath: ./webapp/localService/YY1_TAXCODEVPR_CDS/YY1_TAXCODEVPR_CDS_VAN.xml
+            urlPath: /sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='YY1_TAXCODEVPR_CDS_VAN',Version='0001')/$value/

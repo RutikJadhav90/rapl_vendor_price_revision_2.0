@@ -1,0 +1,125 @@
+<mvc:View
+    controllerName="vendorpricerevision2.0.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core">
+    <Page id="page" title="Vendor Price Revision">
+        <FlexBox id="_IDGenFlexBox6"
+                justifyContent="Center"
+                alignItems="Center"
+                width="100%">
+            <l:Grid
+                id="tileGrid"
+                defaultSpan="L3 M4 S12"
+                hSpacing="2"
+                vSpacing="2"
+                position="Center"
+                width="100%">
+                <l:content>
+                    <GenericTile
+                        id="_IDGenGenericTile1"
+                        header="Posted GRN / Invoice Data"
+                        class="sapUiTinyMargin tileLayout"
+                        subheader="Download Data"
+                        width="100%"
+                        press=".onTilePress">
+                        <customData>
+                            <core:CustomData key="route" value="VPRData"/>
+                        </customData>
+                        <TileContent id="_IDGenTileContent">
+                            <ImageContent
+                                id="_IDGenImageContent"
+                                src="sap-icon://home-share"/>
+                        </TileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        id="_IDGenGenericTile2"
+                        header="VPR Upload"
+                        subheader="Upload Changes"
+                        class="sapUiTinyMargin tileLayout"
+                        press=".onTilePress"
+                        width="100%">
+                        <customData>
+                            <core:CustomData key="route" value="UploadVPRData"/>
+                        </customData>
+                        <TileContent id="_IDGenTileContent1">
+                            <ImageContent
+                                id="_IDGenImageContent1"
+                                src="sap-icon://home-share"/>
+                        </TileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        id="_IDGenGenericTile3"
+                        header="VPR Approval"
+                        subheader="Approval"
+                        class="sapUiTinyMargin tileLayout"
+                        press=".onTilePress"
+                        width="100%">
+                        <customData>
+                            <core:CustomData key="route" value="VPRApproval"/>
+                        </customData>
+                        <TileContent id="_IDGenTileContent2">
+                            <ImageContent
+                                id="_IDGenImageContent2"
+                                src="sap-icon://home-share"/>
+                        </TileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        id="_IDGenGenericTile"
+                        header="VPR Request"
+                        subheader="Raise Request"
+                        class="sapUiTinyMargin tileLayout"
+                        press=".onTilePress"
+                        width="100%">
+                        <customData>
+                            <core:CustomData key="route" value="VPRRequest"/>
+                        </customData>
+                        <TileContent id="_IDGenTileContent8">
+                            <ImageContent
+                                id="_IDGenImageContent9"
+                                src="sap-icon://home-share"/>
+                        </TileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        id="_IDGenGenericTile4"
+                        header="VPR Park"
+                        subheader="Park"
+                        class="sapUiTinyMargin tileLayout"
+                        press=".onTilePress"
+                        width="100%">
+                        <customData>
+                            <core:CustomData key="route" value="VPRPark"/>
+                        </customData>
+                        <TileContent id="_IDGenTileContent3">
+                            <ImageContent
+                                id="_IDGenImageContent3"
+                                src="sap-icon://home-share"/>
+                        </TileContent>
+                    </GenericTile>
+
+                    <GenericTile
+                        id="_IDGenGenericTile6"
+                        header="VPR Post"
+                        subheader="Post"
+                        press=".onTilePress"
+                        class="sapUiTinyMargin tileLayout"
+                        width="100%">
+                        <customData>
+                            <core:CustomData key="route" value="VPRPost"/>
+                        </customData>
+                        <TileContent id="_IDGenTileContent5">
+                            <ImageContent
+                                id="_IDGenImageContent5"
+                                src="sap-icon://home-share"/>
+                        </TileContent>
+                    </GenericTile>
+                </l:content>
+            </l:Grid>
+        </FlexBox>
+    </Page>
+</mvc:View>

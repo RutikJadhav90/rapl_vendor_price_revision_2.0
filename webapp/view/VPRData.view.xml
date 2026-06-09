@@ -1,0 +1,423 @@
+<mvc:View
+controllerName="vendorpricerevision2.0.controller.VPRData"
+xmlns:mvc="sap.ui.core.mvc"
+xmlns="sap.m"
+xmlns:t="sap.ui.table"
+xmlns:core="sap.ui.core">
+<Page
+    title="Posted GRN/Invoice Data"
+    showNavButton="true"
+    navButtonPress=".onNavBack">
+    <content>
+        <FlexBox id="_IDGenFlexBox7"
+            justifyContent="Center"
+            alignItems="Center"
+            width="100%">
+            <VBox id="_IDGenVBox">
+                <HBox id="_IDGenHBox1" alignItems="Center">
+                    <Label id="_IDGenLabel"
+                        text="Company Code"
+                        width="150px"
+                        required="true"/>
+
+                    <MultiInput
+                        id="CompanyCode_input"
+                        width="450px"
+                        placeholder="Select or Enter Company Code"
+                        showValueHelp="true"
+                        valueHelpRequest="onValueHelpRequestCompanyCode"
+                        submit="onManualChange"
+                        tokenUpdate="onPlantTokenChange"/>
+                </HBox>
+
+                <HBox id="_IDGenHBox2" alignItems="Center">
+                    <Label id="_IDGenLabel1"
+                        text="Plant"
+                        width="150px"/>
+
+                    <MultiInput
+                        id="plant_input"
+                        width="450px"
+                        placeholder="Select or Enter Plant"
+                        showValueHelp="true"
+                        valueHelpRequest="onValueHelpRequestPlant"
+                        submit="onManualChange"
+                        tokenUpdate="onPlantTokenChange"/>
+                </HBox>
+
+                <HBox id="_IDGenHBox3" alignItems="Center">
+                    <Label id="_IDGenLabel2"
+                        text="Vendor No"
+                        width="150px"/>
+
+                    <MultiInput
+                        id="vendor_input"
+                        width="450px"
+                        placeholder="Select or Enter Vendor"
+                        showValueHelp="true"
+                        valueHelpRequest="onValueHelpRequestVendor"
+                        submit="onManualChange"
+                        tokenUpdate="onPlantTokenChange"/>
+                </HBox>
+
+                <HBox alignItems="Center">
+                    <Label
+                        text="Material"
+                        width="150px"/>
+
+                    <MultiInput
+                        id="Material_input"
+                        width="450px"
+                        placeholder="Select or Enter Vendor"
+                        showValueHelp="true"
+                        valueHelpRequest="onValueHelpRequestMaterial"
+                        submit="onManualChange"
+                        tokenUpdate="onPlantTokenChange"/>
+                </HBox>
+
+                <HBox id="_IDGenHBox5" alignItems="Center">
+                    <Label id="_IDGenLabel3"
+                        text="Purchasing Document"
+                        width="150px"/>
+
+                    <MultiInput
+                        id="PurchaseOrder_input"
+                        width="450px"
+                        placeholder="Select or Enter Purchase Order"
+                        showValueHelp="true"
+                        valueHelpRequest="onValueHelpRequestPurchaseOrder"
+                        submit="onManualChange"
+                        tokenUpdate="onPlantTokenChange"/>
+                </HBox>
+
+                <HBox id="_IDGenHBox9" alignItems="Center">
+
+                    <Label id="_IDGenLabel9"
+                        text="GRN Posting Date"
+                        width="150px"/>
+
+                    <DatePicker
+                        id="creation_date_from"
+                        placeholder="From Date"
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="dd-MM-yyyy"/>
+
+                    <Label id="_IDGenLabel10"
+                        text="to"
+                        width="50px"
+                        textAlign="Center"/>
+
+                    <DatePicker
+                        id="creation_date_to"
+                        placeholder="To Date"
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="dd-MM-yyyy"/>
+
+                    <Button id="_IDGenButton"
+                        text="Execute"
+                        type="Emphasized"
+                        icon="sap-icon://detail-view"
+                        width="200px"
+                        press=".onExecute"/>
+                </HBox>
+            </VBox>
+        </FlexBox>
+        <Panel id="_IDGenPanel4"
+            class="sapUiResponsiveMargin"
+            width="auto">
+            <t:Table
+                id="Table"
+                rows="{localModel>/items}"
+                alternateRowColors="true"
+                selectionMode="None">
+
+                <t:rowSettingsTemplate> 
+                    <t:RowSettings id="_IDGenRowSettings" highlight="{= ${localModel>isTotal} ? 'Information' : ${localModel>QtyStatus} }" /> 
+                </t:rowSettingsTemplate>
+
+                <t:extension>
+                    <OverflowToolbar id="_IDGenOverflowToolbar6">
+                        <Text id="no_of_record"/>
+                        <ToolbarSpacer id="_IDGenToolbarSpacer"/>
+                        <Button id="_IDGenButton1"
+                            text="Download Excel"
+                            icon="sap-icon://excel-attachment"
+                            type="Emphasized"
+                            press=".onDownload"/>
+                        <Button
+                            icon="sap-icon://hide"
+                            press=".onToggleColumns"
+                            type="Emphasized"/>
+                    </OverflowToolbar>
+                </t:extension>
+
+                <t:columns>
+                    <t:Column hAlign="Center" width="114px" visible="{ui>/showExtraColumns}">
+                        <Label  text="Company Code"/>
+                        <t:template>
+                            <Text 
+                                text="{localModel>YY1_NewExtVPRAPI_CompanyCode}"
+                                class="{= ${localModel>YY1_NewExtVPRAPI_CompanyCode} === 'Total' ? 'sapUiBoldText' : '' }"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column hAlign="Center"  width="50px">
+                        <Label  text="Plant"/>
+                        <t:template>
+                            <Text text="{localModel>YY1_NewExtVPRAPI_Plant}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column hAlign="Center"  width="95px">
+                        <Label text="GRN No"/>
+                        <t:template>
+                            <Text text="{localModel>YY1_NewExtVPRAPI_MaterialDocument}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column hAlign="Center"  width="95px">
+                        <Label text="GRN Item"/>
+                        <t:template>
+                            <Text text="{localModel>YY1_NewExtVPRAPI_MaterialDocumentItem}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column hAlign="Center" width="100px">
+                        <Label text="GRN Posting"/>
+                        <t:template>
+                            <Text text="{
+                                path: 'localModel>YY1_NewExtVPRAPI_PostingDate',
+                                type: 'sap.ui.model.type.Date',
+                                formatOptions: {
+                                    pattern: 'dd.MM.yyyy'
+                                }
+                            }"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column hAlign="Center" width="110px">
+                        <Label text="GRN QTY"/>
+                        <t:template>
+                            <Text text="{ path: 'localModel>YY1_NewExtVPRAPI_QuantityInEntryUnit', formatter: '.Decimal'}" textAlign="End" class="grnQtyCellText"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column hAlign="Center"  width="72px">
+                        <Label text="Supller"/>
+                        <t:template>
+                            <Text text="{localModel>YY1_NewExtVPRAPI_Supplier}"/>
+                        </t:template>
+                    </t:Column>
+                    
+                    <t:Column hAlign="Center"  width="150px">
+                        <Label text="Vendor Name"/>
+                        <t:template>
+                            <Text text="{localModel>YY1_NewExtVPRAPI_SupplierName}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column hAlign="Center" width="100px">
+                        <Label text="PO NO"/>
+                        <t:template>
+                            <Text text="{localModel>YY1_NewExtVPRAPI_PurchaseOrder}"/>
+                        </t:template>
+                    </t:Column>
+
+                   <t:Column hAlign="Center" width="90px">
+                        <Label text="PO Date"/>
+                        <t:template>
+                            <Text text="{
+                                path: 'localModel>YY1_NewExtVPRAPI_PurchaseOrderDate',
+                                type: 'sap.ui.model.type.Date',
+                                formatOptions: {
+                                    pattern: 'dd.MM.yyyy'
+                                }
+                            }"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column hAlign="Center"  width="70px">
+                        <Label  text="PO Item"/>
+                        <t:template>
+                            <Text text="{localModel>YY1_NewExtVPRAPI_PurchaseOrderItem}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column hAlign="Center"  width="100px">
+                        <Label  text="Supller Inv N"/>
+                        <t:template>
+                            <Text text="{localModel>YY1_YY1_IN_NEWVPR4API_DocumentReferenceID}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column hAlign="Center" width="100px">
+                        <Label text="Supller Inv D"/>
+                        <t:template>
+                            <Text text="{
+                                path: 'localModel>YY1_YY1_IN_NEWVPR4API_DocumentDate_1',
+                                type: 'sap.ui.model.type.Date',
+                                formatOptions: {
+                                    pattern: 'dd.MM.yyyy'
+                                }
+                            }"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column hAlign="Center"  width="100px">
+                        <Label  text="Miro Doc No"/>
+                        <t:template>
+                            <Text text="{localModel>YY1_YY1_IN_NEWVPR4API_ReferenceDocument}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column hAlign="Center" width="100px">
+                        <Label text="Miro Posting"/>
+                        <t:template>
+                            <Text text="{
+                                path: 'localModel>YY1_YY1_IN_NEWVPR4API_PostingDate',
+                                type: 'sap.ui.model.type.Date',
+                                formatOptions: {
+                                    pattern: 'dd.MM.yyyy'
+                                }
+                            }"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column hAlign="Center"  width="90px">
+                        <Label  text="Fiscal Year"/>
+                        <t:template>
+                            <Text text="{localModel>YY1_YY1_IN_NEWVPR4API_FiscalYear}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column hAlign="Center"  width="150px">
+                        <Label  text="Material"/>
+                        <t:template>
+                            <Text text="{localModel>YY1_NewExtVPRAPI_Material}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column hAlign="Center"  width="150px">
+                        <Label  text="Material Description"/>
+                        <t:template>
+                            <Text text="{localModel>YY1_NewExtVPRAPI_PurchaseOrderItemText}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column hAlign="Center" width="110px">
+                        <Label text="Miro QTY"/>
+                        <t:template>
+                            <Text text="{ path: 'localModel>YY1_YY1_IN_NEWVPR4API_QuantityInPurchaseOrderUnit', formatter: '.Decimal'}" textAlign="End" class="grnQtyCellText"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column hAlign="Center"  width="40px">
+                        <Label  text="BU"/>
+                        <t:template>
+                            <Text text="{localModel>YY1_NewExtVPRAPI_EntryUnit}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column hAlign="Center"  width="100px">
+                        <Label  text="Po Net Price"/>
+                        <t:template>
+                            <Text text="{localModel>YY1_NewExtVPRAPI_NetPriceAmount}" textAlign="End"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column hAlign="Center" width="110px">
+                        <Label text="Miro Rate"/>
+                        <t:template>
+                            <Text text="{ path: 'localModel>MiroRate', formatter: '.Decimal' }" textAlign="End"/>
+                        </t:template>
+                    </t:Column>
+                    
+                    <t:Column hAlign="Center"  width="100px">
+                        <Label  text="Po Price Unit"/>
+                        <t:template>
+                            <Text text="{localModel>YY1_NewExtVPRAPI_NetPriceQuantity}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column hAlign="Center"  width="85px">
+                        <Label  text="Invoice TC"/>
+                        <t:template>
+                            <Text text="{localModel>YY1_YY1_IN_NEWVPR4API_TaxCode}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column hAlign="Center"  width="58px">
+                        <Label  text="PO TC"/>
+                        <t:template>
+                            <Text text="{localModel>YY1_NewExtVPRAPI_TaxCode}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column hAlign="Center" width="130px">
+                        <Label text="Inv Amt w/o Tax"/>
+                        <t:template>
+                            <Text text="{ path: 'localModel>YY1_YY1_IN_NEWVPR4API_SupplierInvoiceItemAmount', formatter: '.Decimal'}" textAlign="End" class="grnQtyCellText"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column hAlign="End"  width="130px">
+                        <Label  text="Inv CGST Amount"/>
+                        <t:template>
+                            <Text text="{localModel>YY1_YY1_IN_NEWVPR4API_AmountInCompanyCodeCurrency_1}" textAlign="End"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column hAlign="End"  width="130px">
+                        <Label  text="Inv SGST Amount"/>
+                        <t:template>
+                            <Text text="{localModel>YY1_YY1_IN_NEWVPR4API_AmountInCompanyCodeCurrency_2}" textAlign="End"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column hAlign="End"  width="130px">
+                        <Label  text="Inv IGST Amount"/>
+                        <t:template>
+                            <Text text="{localModel>YY1_YY1_IN_NEWVPR4API_AmountInCompanyCodeCurrency_3}" textAlign="End"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column hAlign="Center" width="140px">
+                        <Label text="Total Inv Amount"/>
+                        <t:template>
+                            <Text text="{ path: 'localModel>YY1_YY1_IN_NEWVPR4API_InvoiceGrossAmount', formatter: '.Decimal'}" textAlign="End" class="grnQtyCellText"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column hAlign="Center"  width="115px">
+                        <Label  text="Business Place"/>
+                        <t:template>
+                            <Text text="{localModel>YY1_YY1_IN_NEWVPR4API_BusinessPlace}"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column hAlign="Center" width="85px">
+                        <Label text="PO Status"/>
+                        <t:template>
+                            <ObjectStatus 
+                                visible="{= ${localModel>YY1_NewExtVPRAPI_CompanyCode} !== 'Total' }"
+                                text="{= ${localModel>YY1_NewExtVPRAPI_ReleaseIsNotCompleted} ? 'Pending' : 'Released' }"
+                                state="{= ${localModel>YY1_NewExtVPRAPI_ReleaseIsNotCompleted} ? 'Warning' : 'Success' }"/>
+                        </t:template>
+                    </t:Column>
+                </t:columns>
+            </t:Table>
+        </Panel>
+    </content>
+    <!-- <footer>
+        <Toolbar id="_IDGenToolbar1">
+            <ToolbarSpacer id="_IDGenToolbarSpacer5"/>
+            <Button id="_IDGenButton9"
+                text="Confirm"
+                icon="sap-icon://accept"
+                type="Emphasized"
+                visible="{ui>/showConfirm}"
+                press=".onConfirm"/>
+        </Toolbar>
+    </footer> -->
+</Page>
+</mvc:View>  

@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="Aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="Measures"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ODM',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.ODM.v1" Alias="SAP__ODM"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="Validation"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="YY1_NEWVPRCBO_CDS" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="I_Scbo_ILM_Status_TextType" sap:label="Text for ILM Status" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="language"/>
+                    <PropertyRef Name="code"/>
+                </Key>
+                <Property Name="language" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Lang." sap:quickinfo="Language Key"/>
+                <Property Name="code" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:text="description" sap:label="Lower Value" sap:quickinfo="Values for Domains: Single Value/Lower Limit"/>
+                <Property Name="description" Type="Edm.String" MaxLength="60" sap:label="Short Description" sap:quickinfo="Short Text for Fixed Values"/>
+            </EntityType>
+            <EntityType Name="P_Scbo_UserType" sap:label="User" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="name"/>
+                </Key>
+                <Property Name="name" Type="Edm.String" Nullable="false" MaxLength="12" sap:display-format="UpperCase" sap:label="User" sap:quickinfo="User Name in User Master Record"/>
+                <Property Name="description" Type="Edm.String" MaxLength="80" sap:label="Description" sap:quickinfo="Description of the Technical User Account"/>
+            </EntityType>
+            <EntityType Name="YY1_NEWVPRCBOType" sap:label="NEWVPRCBO" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SAP_UUID"/>
+                </Key>
+                <Property Name="SAP_UUID" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:quickinfo="16 Byte UUID in 16 Bytes (Raw Format)"/>
+                <Property Name="SAP_Description" Type="Edm.String" MaxLength="80" sap:label="Description"/>
+                <Property Name="SAP_CreatedDateTime" Type="Edm.DateTimeOffset" Precision="7" sap:label="Created On" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SAP_CreatedByUser" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:text="SAP_CreatedByUser_Text" sap:label="Created By" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SAP_CreatedByUser_Text" Type="Edm.String" MaxLength="80" sap:label="Description" sap:quickinfo="Description of the Technical User Account" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SAP_LastChangedDateTime" Type="Edm.DateTimeOffset" Precision="7" sap:label="Last Changed On" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SAP_LastChangedByUser" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:text="SAP_LastChangedByUser_Text" sap:label="Last Changed By" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SAP_LastChangedByUser_Text" Type="Edm.String" MaxLength="80" sap:label="Description" sap:quickinfo="Description of the Technical User Account" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SAP_LifecycleStatus" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:text="SAP_LifecycleStatus_Text" sap:label="Lifecycle Status" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SAP_LifecycleStatus_Text" Type="Edm.String" MaxLength="60" sap:label="Short Description" sap:quickinfo="Short Text for Fixed Values" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="CompanyCode" Type="Edm.String" MaxLength="20" sap:label="Company Code"/>
+                <Property Name="Plant" Type="Edm.String" MaxLength="20" sap:label="Plant"/>
+                <Property Name="GRNNO" Type="Edm.String" MaxLength="20" sap:label="GRN NO"/>
+                <Property Name="GRNPstgDate" Type="Edm.String" MaxLength="20" sap:label="GRN Pstg Date"/>
+                <Property Name="GRNQty" Type="Edm.String" MaxLength="20" sap:label="GRN Qty"/>
+                <Property Name="PoNo" Type="Edm.String" MaxLength="20" sap:label="Po. No"/>
+                <Property Name="PoDate" Type="Edm.String" MaxLength="20" sap:label="Po Date"/>
+                <Property Name="PoItemNo" Type="Edm.String" MaxLength="20" sap:label="Po Item No"/>
+                <Property Name="SupllerInvoiceNo" Type="Edm.String" MaxLength="20" sap:label="Supller Invoice No"/>
+                <Property Name="SupplierInvoiceDate" Type="Edm.String" MaxLength="20" sap:label="Supplier Invoice Date"/>
+                <Property Name="MIRODocNo" Type="Edm.String" MaxLength="20" sap:label="MIRO Doc No"/>
+                <Property Name="MIROPstgDt" Type="Edm.String" MaxLength="20" sap:label="MIRO Pstg Dt"/>
+                <Property Name="FiscalYear" Type="Edm.String" MaxLength="20" sap:label="Fiscal Year"/>
+                <Property Name="MaterialNo" Type="Edm.String" MaxLength="20" sap:label="Material No"/>
+                <Property Name="MaterialDesc" Type="Edm.String" MaxLength="20" sap:label="Material Desc."/>
+                <Property Name="MIROQTY" Type="Edm.String" MaxLength="20" sap:label="MIRO QTY"/>
+                <Property Name="BaseUnit" Type="Edm.String" MaxLength="20" sap:label="Base Unit"/>
+                <Property Name="PONetPrice" Type="Edm.String" MaxLength="20" sap:label="PO Net Price"/>
+                <Property Name="PurRetQty" Type="Edm.String" MaxLength="20" sap:label="Pur Ret Qty"/>
+                <Property Name="Remark" Type="Edm.String" MaxLength="20" sap:label="Remark"/>
+                <Property Name="CondType" Type="Edm.String" MaxLength="20" sap:label="Cond Type"/>
+                <Property Name="CondFromDt" Type="Edm.String" MaxLength="20" sap:label="Cond.From Dt"/>
+                <Property Name="CondTODt" Type="Edm.String" MaxLength="20" sap:label="Cond.TO Dt"/>
+                <Property Name="NewPrice" Type="Edm.String" MaxLength="20" sap:label="New Price"/>
+                <Property Name="PriceDiff" Type="Edm.String" MaxLength="20" sap:label="Price Diff"/>
+                <Property Name="DeltaAmt" Type="Edm.String" MaxLength="20" sap:label="Delta Amt"/>
+                <Property Name="POPriceUnit" Type="Edm.String" MaxLength="20" sap:label="PO Price Unit"/>
+                <Property Name="TaxCode" Type="Edm.String" MaxLength="20" sap:label="Tax Code"/>
+                <Property Name="InvAmtwoTax" Type="Edm.String" MaxLength="20" sap:label="Inv Amt w/o Tax"/>
+                <Property Name="InvCGSTAmount" Type="Edm.String" MaxLength="20" sap:label="Inv CGST Amount"/>
+                <Property Name="POTaxCode" Type="Edm.String" MaxLength="20" sap:label="PO Tax Code"/>
+                <Property Name="InvSGSTAmount" Type="Edm.String" MaxLength="20" sap:label="Inv SGST Amount"/>
+                <Property Name="InvIGSTAmount" Type="Edm.String" MaxLength="20" sap:label="Inv IGST Amount"/>
+                <Property Name="TotalInvAmt" Type="Edm.String" MaxLength="20" sap:label="Total Inv Amt"/>
+                <Property Name="BusinessPlace" Type="Edm.String" MaxLength="20" sap:label="BusinessPlace"/>
+                <Property Name="POStatus" Type="Edm.String" MaxLength="20" sap:label="PO Status"/>
+                <Property Name="Supplier" Type="Edm.String" MaxLength="20" sap:label="Supplier"/>
+                <Property Name="VPRNO" Type="Edm.String" MaxLength="20" sap:label="VPR NO"/>
+                <Property Name="PurchaseApproved" Type="Edm.String" MaxLength="20" sap:label="Purchase Approved" sap:quickinfo="Approved"/>
+                <Property Name="ParkApproved" Type="Edm.String" MaxLength="20" sap:label="Park Approved"/>
+                <Property Name="PostApproved" Type="Edm.String" MaxLength="20" sap:label="Post Approved"/>
+                <Property Name="NewSupplInvNo" Type="Edm.String" MaxLength="20" sap:label="New Suppl Inv No"/>
+                <Property Name="NewSupplInvDate" Type="Edm.String" MaxLength="20" sap:label="New Suppl Inv Date"/>
+                <Property Name="GRNNOItem" Type="Edm.String" MaxLength="20" sap:label="GRN NO Item"/>
+                <Property Name="ParkInvoiceNo" Type="Edm.String" MaxLength="20" sap:label="Park Invoice No" sap:quickinfo="ParkINNO"/>
+                <Property Name="IsSubsequentDebitORCredit" Type="Edm.String" MaxLength="20" sap:label="Is Subsequent Debit OR Credit"/>
+                <Property Name="MiroRate" Type="Edm.String" MaxLength="20" sap:label="Miro Rate"/>
+                <NavigationProperty Name="to_ILM_Status_Text" Relationship="YY1_NEWVPRCBO_CDS.assoc_5838B8F41EB513AC96C70ADC769F086B" FromRole="FromRole_assoc_5838B8F41EB513AC96C70ADC769F086B" ToRole="ToRole_assoc_5838B8F41EB513AC96C70ADC769F086B"/>
+                <NavigationProperty Name="to_SAPSysAdminDataChangeUser" Relationship="YY1_NEWVPRCBO_CDS.assoc_F9D99F0E4CD73923F9A4D8BBE0CBF4D9" FromRole="FromRole_assoc_F9D99F0E4CD73923F9A4D8BBE0CBF4D9" ToRole="ToRole_assoc_F9D99F0E4CD73923F9A4D8BBE0CBF4D9"/>
+                <NavigationProperty Name="to_SAPSysAdminDataCreateUser" Relationship="YY1_NEWVPRCBO_CDS.assoc_E594E119E6B84E4824C14DF6205522DF" FromRole="FromRole_assoc_E594E119E6B84E4824C14DF6205522DF" ToRole="ToRole_assoc_E594E119E6B84E4824C14DF6205522DF"/>
+            </EntityType>
+            <Association Name="assoc_F9D99F0E4CD73923F9A4D8BBE0CBF4D9" sap:content-version="1">
+                <End Type="YY1_NEWVPRCBO_CDS.YY1_NEWVPRCBOType" Multiplicity="1" Role="FromRole_assoc_F9D99F0E4CD73923F9A4D8BBE0CBF4D9"/>
+                <End Type="YY1_NEWVPRCBO_CDS.P_Scbo_UserType" Multiplicity="0..1" Role="ToRole_assoc_F9D99F0E4CD73923F9A4D8BBE0CBF4D9"/>
+            </Association>
+            <Association Name="assoc_E594E119E6B84E4824C14DF6205522DF" sap:content-version="1">
+                <End Type="YY1_NEWVPRCBO_CDS.YY1_NEWVPRCBOType" Multiplicity="1" Role="FromRole_assoc_E594E119E6B84E4824C14DF6205522DF"/>
+                <End Type="YY1_NEWVPRCBO_CDS.P_Scbo_UserType" Multiplicity="0..1" Role="ToRole_assoc_E594E119E6B84E4824C14DF6205522DF"/>
+            </Association>
+            <Association Name="assoc_5838B8F41EB513AC96C70ADC769F086B" sap:content-version="1">
+                <End Type="YY1_NEWVPRCBO_CDS.YY1_NEWVPRCBOType" Multiplicity="1" Role="FromRole_assoc_5838B8F41EB513AC96C70ADC769F086B"/>
+                <End Type="YY1_NEWVPRCBO_CDS.I_Scbo_ILM_Status_TextType" Multiplicity="0..1" Role="ToRole_assoc_5838B8F41EB513AC96C70ADC769F086B"/>
+            </Association>
+            <EntityContainer Name="YY1_NEWVPRCBO_CDS_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="I_Scbo_ILM_Status_Text" EntityType="YY1_NEWVPRCBO_CDS.I_Scbo_ILM_Status_TextType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="P_Scbo_User" EntityType="YY1_NEWVPRCBO_CDS.P_Scbo_UserType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="YY1_NEWVPRCBO" EntityType="YY1_NEWVPRCBO_CDS.YY1_NEWVPRCBOType" sap:searchable="true" sap:content-version="1"/>
+                <AssociationSet Name="assoc_F9D99F0E4CD73923F9A4D8BBE0CBF4D9" Association="YY1_NEWVPRCBO_CDS.assoc_F9D99F0E4CD73923F9A4D8BBE0CBF4D9" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="YY1_NEWVPRCBO" Role="FromRole_assoc_F9D99F0E4CD73923F9A4D8BBE0CBF4D9"/>
+                    <End EntitySet="P_Scbo_User" Role="ToRole_assoc_F9D99F0E4CD73923F9A4D8BBE0CBF4D9"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_E594E119E6B84E4824C14DF6205522DF" Association="YY1_NEWVPRCBO_CDS.assoc_E594E119E6B84E4824C14DF6205522DF" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="YY1_NEWVPRCBO" Role="FromRole_assoc_E594E119E6B84E4824C14DF6205522DF"/>
+                    <End EntitySet="P_Scbo_User" Role="ToRole_assoc_E594E119E6B84E4824C14DF6205522DF"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_5838B8F41EB513AC96C70ADC769F086B" Association="YY1_NEWVPRCBO_CDS.assoc_5838B8F41EB513AC96C70ADC769F086B" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="YY1_NEWVPRCBO" Role="FromRole_assoc_5838B8F41EB513AC96C70ADC769F086B"/>
+                    <End EntitySet="I_Scbo_ILM_Status_Text" Role="ToRole_assoc_5838B8F41EB513AC96C70ADC769F086B"/>
+                </AssociationSet>
+                <FunctionImport Name="YY1_NEWVPRCBOSap_upsert" ReturnType="YY1_NEWVPRCBO_CDS.YY1_NEWVPRCBOType" EntitySet="YY1_NEWVPRCBO" m:HttpMethod="POST">
+                    <Parameter Name="SAP_Description" Type="Edm.String" Mode="In" MaxLength="80" sap:label="Text of length 80"/>
+                    <Parameter Name="CompanyCode" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="Plant" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="GRNNO" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="GRNPstgDate" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="GRNQty" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="PoNo" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="PoDate" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="PoItemNo" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="SupllerInvoiceNo" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="SupplierInvoiceDate" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="MIRODocNo" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="MIROPstgDt" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="FiscalYear" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="MaterialNo" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="MaterialDesc" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="MIROQTY" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="BaseUnit" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="PONetPrice" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="PurRetQty" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="Remark" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="CondType" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="CondFromDt" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="CondTODt" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="NewPrice" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="PriceDiff" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="DeltaAmt" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="POPriceUnit" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="TaxCode" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="InvAmtwoTax" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="InvCGSTAmount" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="POTaxCode" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="InvSGSTAmount" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="InvIGSTAmount" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="TotalInvAmt" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="BusinessPlace" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="POStatus" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="Supplier" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="VPRNO" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="PurchaseApproved" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="ParkApproved" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="PostApproved" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="NewSupplInvNo" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="NewSupplInvDate" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="GRNNOItem" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="ParkInvoiceNo" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="IsSubsequentDebitORCredit" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="MiroRate" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                </FunctionImport>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <Annotations Target="YY1_NEWVPRCBO_CDS.YY1_NEWVPRCBO_CDS_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+            </Annotations>
+            <Annotations Target="YY1_NEWVPRCBO_CDS.YY1_NEWVPRCBOType/GRNNO" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+            </Annotations>
+            <Annotations Target="YY1_NEWVPRCBO_CDS.YY1_NEWVPRCBOType/GRNNOItem" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+            </Annotations>
+            <Annotations Target="YY1_NEWVPRCBO_CDS.YY1_NEWVPRCBOType/PoNo" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+            </Annotations>
+            <Annotations Target="YY1_NEWVPRCBO_CDS.YY1_NEWVPRCBOType/Supplier" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+            </Annotations>
+            <Annotations Target="YY1_NEWVPRCBO_CDS.YY1_NEWVPRCBOType/VPRNO" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+            </Annotations>
+            <Annotations Target="YY1_NEWVPRCBO_CDS.YY1_NEWVPRCBO_CDS_Entities/YY1_NEWVPRCBO" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.NavigationRestrictions">
+                    <Record>
+                        <PropertyValue Property="RestrictedProperties">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_ILM_Status_Text"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_SAPSysAdminDataChangeUser"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_SAPSysAdminDataCreateUser"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="YY1_NEWVPRCBO_CDS.YY1_NEWVPRCBOType" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.SemanticKey">
+                    <Collection>
+                        <PropertyPath>GRNNOItem</PropertyPath>
+                        <PropertyPath>VPRNO</PropertyPath>
+                        <PropertyPath>Supplier</PropertyPath>
+                        <PropertyPath>PoNo</PropertyPath>
+                        <PropertyPath>GRNNO</PropertyPath>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="YY1_NEWVPRCBO_CDS.YY1_NEWVPRCBO_CDS_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <atom:link rel="self" href="/sap/opu/odata/sap/YY1_NEWVPRCBO_CDS/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="/sap/opu/odata/sap/YY1_NEWVPRCBO_CDS/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

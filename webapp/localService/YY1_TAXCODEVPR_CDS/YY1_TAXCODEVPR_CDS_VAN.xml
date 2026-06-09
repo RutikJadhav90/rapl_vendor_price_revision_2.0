@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+    <edmx:Reference Uri="../../catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="../../catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="../../catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="../../catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="../../catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='')/$value">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="Validation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="../../catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="../../catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HTML5',Version='0001',SAP__Origin='')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.HTML5.v1" Alias="HTML5"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="../../catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ODM',Version='0001',SAP__Origin='')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.ODM.v1" Alias="SAP__ODM"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="../../../sap/yy1_taxcodevpr_cds/$metadata">
+        <edmx:Include Namespace="YY1_TAXCODEVPR_CDS" Alias="SAP"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema Namespace="yy1_taxcodevpr_cds_van.v1" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+            <Annotations Target="YY1_TAXCODEVPR_CDS.YY1_TAXCODEVPRType/SAP_UUID">
+                <Annotation Term="UI.Hidden"/>
+            </Annotations>
+            <Annotations Target="YY1_TAXCODEVPR_CDS.YY1_TAXCODEVPRType/_ILM_Status_Text">
+                <Annotation Term="UI.Hidden"/>
+            </Annotations>
+            <Annotations Target="YY1_TAXCODEVPR_CDS.YY1_TAXCODEVPRType/_SAPSysAdminDataChangeUser">
+                <Annotation Term="UI.Hidden"/>
+            </Annotations>
+            <Annotations Target="YY1_TAXCODEVPR_CDS.YY1_TAXCODEVPRType/_SAPSysAdminDataCreateUser">
+                <Annotation Term="UI.Hidden"/>
+            </Annotations>
+            <Annotations Target="YY1_TAXCODEVPR_CDS.YY1_TAXCODEVPRType/SAP_LifecycleStatus">
+                <Annotation Term="Common.Text" Path="SAP_LifecycleStatus_Text">
+                    <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="YY1_TAXCODEVPR_CDS.YY1_TAXCODEVPRType/SAP_CreatedByUser">
+                <Annotation Term="Common.Text" Path="SAP_CreatedByUser_Text">
+                    <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="YY1_TAXCODEVPR_CDS.YY1_TAXCODEVPRType/SAP_LastChangedByUser">
+                <Annotation Term="Common.Text" Path="SAP_LastChangedByUser_Text">
+                    <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="YY1_TAXCODEVPR_CDS.YY1_TAXCODEVPRType">
+                <Annotation Term="UI.Facets">
+                    <Collection>
+                        <Record Type="UI.CollectionFacet">
+                            <PropertyValue Property="Label" String="{@i18n&gt;YY1_TAXCODEVPR_TAXCODEVPR_NS}"/>
+                            <PropertyValue Property="ID" String="TAXCODEVPR"/>
+                            <PropertyValue Property="Facets">
+                                <Collection>
+                                    <Record Type="UI.ReferenceFacet">
+                                        <PropertyValue Property="Label" String="{@i18n&gt;SAP_FACET_HEADER_GEN_INFO}"/>
+                                        <PropertyValue Property="ID" String="TAXCODEVPRGeneralInformation"/>
+                                        <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#GeneralInformation"/>
+                                    </Record>
+                                    <Record Type="UI.ReferenceFacet">
+                                        <PropertyValue Property="Label" String="{@i18n&gt;SAP_FACET_HEADER_SYSADMINDATA}"/>
+                                        <PropertyValue Property="ID" String="TAXCODEVPRSystemAdministrativeData"/>
+                                        <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#SystemAdministrativeData"/>
+                                    </Record>
+                                </Collection>
+                            </PropertyValue>
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="UI.FieldGroup" Qualifier="GeneralInformation">
+                    <Record>
+                        <PropertyValue Property="Data">
+                            <Collection>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Label" String="{@i18n&gt;YY1_TAXCODEVPR_TAXCODEVPR_SAP_Description_LA}"/>
+                                    <PropertyValue Property="Value" Path="SAP_Description"/>
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Label" String="{@i18n&gt;YY1_TAXCODEVPR_TAXCODEVPR_SAP_LifecycleStatus_LA}"/>
+                                    <PropertyValue Property="Value" Path="SAP_LifecycleStatus"/>
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Label" String="{@i18n&gt;YY1_TAXCODEVPR_TAXCODEVPR_TaxCode_LA}"/>
+                                    <PropertyValue Property="Value" Path="TaxCode"/>
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Label" String="{@i18n&gt;YY1_TAXCODEVPR_TAXCODEVPR_SGST_LA}"/>
+                                    <PropertyValue Property="Value" Path="SGST"/>
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Label" String="{@i18n&gt;YY1_TAXCODEVPR_TAXCODEVPR_CGST_LA}"/>
+                                    <PropertyValue Property="Value" Path="CGST"/>
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Label" String="{@i18n&gt;YY1_TAXCODEVPR_TAXCODEVPR_IGST_LA}"/>
+                                    <PropertyValue Property="Value" Path="IGST"/>
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Label" String="{@i18n&gt;YY1_TAXCODEVPR_TAXCODEVPR_RCMApplicable_LA}"/>
+                                    <PropertyValue Property="Value" Path="RCMApplicable"/>
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Label" String="{@i18n&gt;YY1_TAXCODEVPR_TAXCODEVPR_WithholdingTaxApplicable_LA}"/>
+                                    <PropertyValue Property="Value" Path="WithholdingTaxApplicable"/>
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Label" String="{@i18n&gt;YY1_TAXCODEVPR_TAXCODEVPR_TDSRate_LA}"/>
+                                    <PropertyValue Property="Value" Path="TDSRate"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="UI.FieldGroup" Qualifier="SystemAdministrativeData">
+                    <Record>
+                        <PropertyValue Property="Data">
+                            <Collection>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Label" String="{@i18n&gt;YY1_TAXCODEVPR_TAXCODEVPR_SAP_CreatedDateTime_LA}"/>
+                                    <PropertyValue Property="Value" Path="SAP_CreatedDateTime"/>
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Label" String="{@i18n&gt;YY1_TAXCODEVPR_TAXCODEVPR_SAP_CreatedByUser_LA}"/>
+                                    <PropertyValue Property="Value" Path="SAP_CreatedByUser"/>
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Label" String="{@i18n&gt;YY1_TAXCODEVPR_TAXCODEVPR_SAP_LastChangedDateTime_LA}"/>
+                                    <PropertyValue Property="Value" Path="SAP_LastChangedDateTime"/>
+                                </Record>
+                                <Record Type="UI.DataField">
+                                    <PropertyValue Property="Label" String="{@i18n&gt;YY1_TAXCODEVPR_TAXCODEVPR_SAP_LastChangedByUser_LA}"/>
+                                    <PropertyValue Property="Value" Path="SAP_LastChangedByUser"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="UI.HeaderInfo">
+                    <Record>
+                        <PropertyValue Property="TypeName" String="{@i18n&gt;YY1_TAXCODEVPR_NS}"/>
+                        <PropertyValue Property="TypeNamePlural" String="{@i18n&gt;YY1_TAXCODEVPR_NP}"/>
+                        <PropertyValue Property="Title">
+                            <Record Type="UI.DataField">
+                                <PropertyValue Property="Value" Path="TaxCode"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="UI.LineItem">
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="{@i18n&gt;YY1_TAXCODEVPR_TAXCODEVPR_TaxCode_LA}"/>
+                            <PropertyValue Property="Value" Path="TaxCode"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="{@i18n&gt;YY1_TAXCODEVPR_TAXCODEVPR_SGST_LA}"/>
+                            <PropertyValue Property="Value" Path="SGST"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="{@i18n&gt;YY1_TAXCODEVPR_TAXCODEVPR_CGST_LA}"/>
+                            <PropertyValue Property="Value" Path="CGST"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="{@i18n&gt;YY1_TAXCODEVPR_TAXCODEVPR_IGST_LA}"/>
+                            <PropertyValue Property="Value" Path="IGST"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="{@i18n&gt;YY1_TAXCODEVPR_TAXCODEVPR_RCMApplicable_LA}"/>
+                            <PropertyValue Property="Value" Path="RCMApplicable"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="{@i18n&gt;YY1_TAXCODEVPR_TAXCODEVPR_WithholdingTaxApplicable_LA}"/>
+                            <PropertyValue Property="Value" Path="WithholdingTaxApplicable"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="{@i18n&gt;YY1_TAXCODEVPR_TAXCODEVPR_TDSRate_LA}"/>
+                            <PropertyValue Property="Value" Path="TDSRate"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="{@i18n&gt;YY1_TAXCODEVPR_TAXCODEVPR_SAP_Description_LA}"/>
+                            <PropertyValue Property="Value" Path="SAP_Description"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="{@i18n&gt;YY1_TAXCODEVPR_TAXCODEVPR_SAP_LifecycleStatus_LA}"/>
+                            <PropertyValue Property="Value" Path="SAP_LifecycleStatus"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="{@i18n&gt;YY1_TAXCODEVPR_TAXCODEVPR_SAP_CreatedDateTime_LA}"/>
+                            <PropertyValue Property="Value" Path="SAP_CreatedDateTime"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="{@i18n&gt;YY1_TAXCODEVPR_TAXCODEVPR_SAP_CreatedByUser_LA}"/>
+                            <PropertyValue Property="Value" Path="SAP_CreatedByUser"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="{@i18n&gt;YY1_TAXCODEVPR_TAXCODEVPR_SAP_LastChangedDateTime_LA}"/>
+                            <PropertyValue Property="Value" Path="SAP_LastChangedDateTime"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Label" String="{@i18n&gt;YY1_TAXCODEVPR_TAXCODEVPR_SAP_LastChangedByUser_LA}"/>
+                            <PropertyValue Property="Value" Path="SAP_LastChangedByUser"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="_Entities"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

@@ -1,0 +1,326 @@
+{
+  "_version": "1.83.0",
+  "sap.app": {
+    "id": "vendorpricerevision2.0",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.22.0",
+      "toolsId": "76b74c9d-0253-4491-8766-0d445336cb9d"
+    },
+    "dataSources": {
+      "YY1_NEWEXTVPRAPI_CDS_VAN": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='YY1_NEWEXTVPRAPI_CDS_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/mainService/YY1_NEWEXTVPRAPI_CDS_VAN.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/YY1_NEWEXTVPRAPI_CDS/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "YY1_NEWEXTVPRAPI_CDS_VAN"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "YY1_YY1_IN_NEWVPR4API_CDS_VAN": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='YY1_YY1_IN_NEWVPR4API_CDS_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/YY1_YY1_IN_NEWVPR4API_CDS/YY1_YY1_IN_NEWVPR4API_CDS_VAN.xml"
+        }
+      },
+      "YY1_YY1_IN_NEWVPR4API_CDS": {
+        "uri": "/sap/opu/odata/sap/YY1_YY1_IN_NEWVPR4API_CDS/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "YY1_YY1_IN_NEWVPR4API_CDS_VAN"
+          ],
+          "localUri": "localService/YY1_YY1_IN_NEWVPR4API_CDS/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "YY1_NEWVPRCBO_CDS_VAN": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='YY1_NEWVPRCBO_CDS_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/YY1_NEWVPRCBO_CDS/YY1_NEWVPRCBO_CDS_VAN.xml"
+        }
+      },
+      "YY1_NEWVPRCBO_CDS": {
+        "uri": "/sap/opu/odata/sap/YY1_NEWVPRCBO_CDS/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "YY1_NEWVPRCBO_CDS_VAN"
+          ],
+          "localUri": "localService/YY1_NEWVPRCBO_CDS/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "API_PURGPRICINGCONDI_ANNO_MDL_03": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='API_PURGPRICINGCONDI_ANNO_MDL_03',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/API_PURGPRCGCONDITIONRECORD_SRV/API_PURGPRICINGCONDI_ANNO_MDL_03.xml"
+        }
+      },
+      "API_PURGPRCGCONDITIONRECORD_SRV": {
+        "uri": "/sap/opu/odata/sap/API_PURGPRCGCONDITIONRECORD_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "API_PURGPRICINGCONDI_ANNO_MDL_03"
+          ],
+          "localUri": "localService/API_PURGPRCGCONDITIONRECORD_SRV/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "API_SUPPLIERINVOICE_PRO_ANNO_MDL": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='API_SUPPLIERINVOICE_PRO_ANNO_MDL',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/API_SUPPLIERINVOICE_PROCESS_SRV/API_SUPPLIERINVOICE_PRO_ANNO_MDL.xml"
+        }
+      },
+      "API_SUPPLIERINVOICE_PROCESS_SRV": {
+        "uri": "/sap/opu/odata/sap/API_SUPPLIERINVOICE_PROCESS_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "API_SUPPLIERINVOICE_PRO_ANNO_MDL"
+          ],
+          "localUri": "localService/API_SUPPLIERINVOICE_PROCESS_SRV/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "YY1_IN_NEWVPRPARKDATAAPI_CDS_VAN": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='YY1_IN_NEWVPRPARKDATAAPI_CDS_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/YY1_IN_NEWVPRPARKDATAAPI_CDS/YY1_IN_NEWVPRPARKDATAAPI_CDS_VAN.xml"
+        }
+      },
+      "YY1_IN_NEWVPRPARKDATAAPI_CDS": {
+        "uri": "/sap/opu/odata/sap/YY1_IN_NEWVPRPARKDATAAPI_CDS/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "YY1_IN_NEWVPRPARKDATAAPI_CDS_VAN"
+          ],
+          "localUri": "localService/YY1_IN_NEWVPRPARKDATAAPI_CDS/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "YY1_TAXCODEVPR_CDS_VAN": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='YY1_TAXCODEVPR_CDS_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/YY1_TAXCODEVPR_CDS/YY1_TAXCODEVPR_CDS_VAN.xml"
+        }
+      },
+      "YY1_TAXCODEVPR_CDS": {
+        "uri": "/sap/opu/odata/sap/YY1_TAXCODEVPR_CDS/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "YY1_TAXCODEVPR_CDS_VAN"
+          ],
+          "localUri": "localService/YY1_TAXCODEVPR_CDS/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.147.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.export": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "vendorpricerevision2.0.i18n.i18n"
+        }
+      },
+      "mainService": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      },
+      "YY1_YY1_IN_NEWVPR4API_CDS": {
+        "dataSource": "YY1_YY1_IN_NEWVPR4API_CDS",
+        "preload": true,
+        "settings": {}
+      },
+      "YY1_NEWVPRCBO_CDS": {
+        "dataSource": "YY1_NEWVPRCBO_CDS",
+        "preload": true,
+        "settings": {}
+      },
+      "API_PURGPRCGCONDITIONRECORD_SRV": {
+        "dataSource": "API_PURGPRCGCONDITIONRECORD_SRV",
+        "preload": true,
+        "settings": {}
+      },
+      "API_SUPPLIERINVOICE_PROCESS_SRV": {
+        "dataSource": "API_SUPPLIERINVOICE_PROCESS_SRV",
+        "preload": true,
+        "settings": {}
+      },
+      "YY1_IN_NEWVPRPARKDATAAPI_CDS": {
+        "dataSource": "YY1_IN_NEWVPRPARKDATAAPI_CDS",
+        "preload": true,
+        "settings": {}
+      },
+      "YY1_TAXCODEVPR_CDS": {
+        "dataSource": "YY1_TAXCODEVPR_CDS",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "vendorpricerevision2.0.view",
+        "async": true,
+        "viewPath": "vendorpricerevision2.0.view"
+      },
+      "routes": [
+        {
+          "name": "RouteView1",
+          "pattern": ":?query:",
+          "target": [
+            "TargetView1"
+          ]
+        },
+        {
+          "name": "VPRData",
+          "pattern": "VPRData",
+          "target": [
+            "VPRData"
+          ]
+        },
+        {
+          "name": "UploadVPRData",
+          "pattern": "UploadVPRData",
+          "target": [
+            "UploadVPRData"
+          ]
+        },
+        {
+          "name": "VPRApproval",
+          "pattern": "VPRApproval",
+          "target": [
+            "VPRApproval"
+          ]
+        },
+        {
+          "name": "VPRRequest",
+          "pattern": "VPRRequest",
+          "target": [
+            "VPRRequest"
+          ]
+        },
+        {
+          "name": "VPRPark",
+          "pattern": "VPRPark",
+          "target": [
+            "VPRPark"
+          ]
+        },
+        {
+          "name": "VPRPost",
+          "pattern": "VPRPost",
+          "target": [
+            "VPRPost"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetView1": {
+          "id": "View1",
+          "name": "View1"
+        },
+        "VPRData": {
+          "name": "VPRData"
+        },
+        "UploadVPRData": {
+          "name": "UploadVPRData"
+        },
+        "VPRApproval": {
+          "name": "VPRApproval"
+        },
+        "VPRRequest": {
+          "name": "VPRRequest"
+        },
+        "VPRPark": {
+          "name": "VPRPark"
+        },
+        "VPRPost": {
+          "name": "VPRPost"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "vendorpricerevision2.0.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "vendorpricerevision20"
+  }
+}
